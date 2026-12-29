@@ -16,9 +16,9 @@ android {
     defaultConfig {
         targetSdk = 36
         minSdk = 30
-        versionCode = 20
+        versionCode = 21
         applicationId = "com.powerje.nyan"
-        versionName = "2.1.1"
+        versionName = "2.2.0"
     }
 
     buildTypes {
