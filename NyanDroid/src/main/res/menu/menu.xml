@@ -3,6 +3,11 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
+        android:id="@+id/menu_set_wallpaper"
+        app:showAsAction="ifRoom|withText"
+        android:title="@string/set_wallpaper"/>
+
+    <item
         android:id="@+id/menu_settings"
         app:showAsAction="ifRoom|withText"
         android:title="Settings"/>

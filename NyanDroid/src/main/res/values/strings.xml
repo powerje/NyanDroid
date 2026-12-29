@@ -2,6 +2,8 @@
 <resources>
 	<string name="app_name">Nyan</string>
     <string name="wallpaper_description">Nyandroid, bringing Ice Cream Sandwiches to all!</string>
+    <string name="set_wallpaper">Set wallpaper</string>
+    <string name="set_wallpaper_unavailable">Live wallpapers aren\'t available on this device</string>
     <string name="nyan_settings_title">Ice Cream Nyanwich Settings</string>
     <string name="nyan_image_title">Droid</string>
     <string name="nyan_image_summary">Select a galactic traveler</string>

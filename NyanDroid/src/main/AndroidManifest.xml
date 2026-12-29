@@ -4,6 +4,8 @@
 
     <uses-sdk tools:overrideLibrary="android.support.v7.appcompat" />
 
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+
     <uses-feature
         android:name="android.hardware.touchscreen"
         android:required="false" />
