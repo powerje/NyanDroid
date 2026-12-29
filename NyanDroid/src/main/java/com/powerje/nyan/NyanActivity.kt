@@ -36,10 +36,13 @@ class NyanActivity : AppCompatActivity() {
         controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
 
         ViewCompat.setOnApplyWindowInsetsListener(toolbar!!) { v, insets ->
-            val barsInsets = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            val topBarHeight = barsInsets.top
+            val safeInsets = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
             val layoutParams = v.layoutParams as ViewGroup.MarginLayoutParams
-            layoutParams.topMargin = topBarHeight
+            layoutParams.topMargin = safeInsets.top
+            layoutParams.leftMargin = safeInsets.left
+            layoutParams.rightMargin = safeInsets.right
             v.layoutParams = layoutParams
 
             WindowInsetsCompat.CONSUMED
