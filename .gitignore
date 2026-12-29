@@ -41,6 +41,9 @@ out
 *.iml
 
 *keystore
+*.jks
+*.aab
+keystore.properties
 local.*
 .gradle
 local.properties

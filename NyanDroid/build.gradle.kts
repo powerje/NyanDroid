@@ -11,6 +11,8 @@ allprojects {
     }
 }
 
+val nyanKeystore = providers.gradleProperty("NYAN_KEYSTORE").orNull
+
 android {
     compileSdk = 36
     defaultConfig {
@@ -21,11 +23,23 @@ android {
         versionName = "2.2.0"
     }
 
+    signingConfigs {
+        if (nyanKeystore != null) {
+            create("release") {
+                storeFile = file(nyanKeystore)
+                storePassword = providers.gradleProperty("NYAN_STORE_PASSWORD").get()
+                keyAlias = providers.gradleProperty("NYAN_KEY_ALIAS").get()
+                keyPassword = providers.gradleProperty("NYAN_KEY_PASSWORD").get()
+            }
+        }
+    }
+
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
         }
         getByName("release") {
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
